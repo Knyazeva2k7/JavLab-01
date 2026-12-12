@@ -3,7 +3,7 @@
 
 **Князевой Дианы Сергеевны КБ-251**
 
-Все задания находятся в пакете `src/main/java/laba09/`
+Все задания находятся в пакете `demo/src/main/java/laba09/`
 *   `streams/` — Задание 1: Создание потоков 
 *   `producerconsumer/` — Задание 2: Паттерн Producer-Consumer 
 *   `exservices/` — Задание 3: Модификация задания 2 с использованием `ExecutorService`
