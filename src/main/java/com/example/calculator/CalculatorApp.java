@@ -1,4 +1,4 @@
-package laba10;
+package com.example.calculator;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,7 +11,7 @@ public class CalculatorApp extends Application {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/example/calculator/calculator.fxml"));
         Scene scene = new Scene(loader.load(), 320, 420);
-        stage.setTitle("Калькулятор");
+        stage.setTitle("Calculator");
         stage.setMinWidth(280);
         stage.setMinHeight(380);
         stage.setScene(scene);

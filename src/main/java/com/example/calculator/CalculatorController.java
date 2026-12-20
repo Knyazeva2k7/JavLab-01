@@ -1,4 +1,4 @@
-package laba10;
+package com.example.calculator;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -96,7 +96,7 @@ public class CalculatorController {
             displayField.setText(format(v));
             startNewNumber = true;
         } catch (NumberFormatException ex) {
-            errorLabel.setText("Ошибка ввода");
+            errorLabel.setText("Input error");
         }
     }
 
@@ -147,7 +147,7 @@ public class CalculatorController {
             double current = Double.parseDouble(displayField.getText());
             if (pendingOperator != null && !startNewNumber) {
                 Double res = compute(accumulator, current, pendingOperator);
-                if (res == null) return; // ошибка уже установлена
+                if (res == null) return; //ошибка уже установлена
                 accumulator = res;
                 displayField.setText(format(accumulator));
             } else {
@@ -156,7 +156,7 @@ public class CalculatorController {
             pendingOperator = op;
             startNewNumber = true;
         } catch (NumberFormatException ex) {
-            errorLabel.setText("Некорректное число");
+            errorLabel.setText("Incorrect number");
         }
     }
 
@@ -172,11 +172,11 @@ public class CalculatorController {
             pendingOperator = null;
             startNewNumber = true;
         } catch (NumberFormatException ex) {
-            errorLabel.setText("Некорректное число");
+            errorLabel.setText("Incorrect number");
         }
     }
 
-    //Возвращает null при ошибке (деление на 0), иначе результат
+    //Возвращает null при ошибке деление на 0, иначе результат
     private Double compute(double a, double b, String op) {
         switch (op) {
             case "+": return a + b;
@@ -184,7 +184,7 @@ public class CalculatorController {
             case "*": return a * b;
             case "/":
                 if (b == 0) {
-                    errorLabel.setText("Ошибка: деление на 0");
+                    errorLabel.setText("Error: division by 0");
                     return null;
                 }
                 return a / b;
