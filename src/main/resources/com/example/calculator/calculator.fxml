@@ -19,7 +19,7 @@
 
     <TextField fx:id="displayField"
                editable="false"
-               alignment="POSITION_RIGHT"
+               alignment="CENTER_RIGHT"
                style="-fx-font-size: 22px;"
                VBox.vgrow="NEVER"/>
 
@@ -44,7 +44,7 @@
 
         <Button text="C"  onAction="#onClear"  maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
         <Button text="±"  onAction="#onSign"   maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-        <Button text="%"  onAction="#onPercent" maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <Button text="%%"  onAction="#onPercent" maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
         <Button text="÷"  onAction="#onOperator" maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
 
         <Button text="7"  onAction="#onDigit" maxWidth="Infinity" maxHeight="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
