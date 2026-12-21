@@ -15,13 +15,13 @@ mvn clean compile
 ## Запуск
 **Калькулятор:** 
 
-mvn javafx:run
+*mvn javafx:run*
 
 **Фигуры:**
 
 Поменяйте <mainClass> в pom.xml на com.example.shapes.ShapesApp и выполните
 
 
-mvn javafx:run
+*mvn javafx:run*
 
 
