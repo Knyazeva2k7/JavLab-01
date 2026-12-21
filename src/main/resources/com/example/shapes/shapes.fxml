@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.shapes.ShapesController"
+            prefWidth="800" prefHeight="600">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button text="Rectangle" onAction="#onAddRectangle"/>
+            <Button text="Circle" onAction="#onAddCircle"/>
+            <Button text="Triangle" onAction="#onAddTriangle"/>
+            <Button text="Clear" onAction="#onClear"/>
+        </HBox>
+    </top>
+
+    <center>
+        <Pane fx:id="canvasPane" BorderPane.alignment="CENTER">
+            <Canvas fx:id="canvas"/>
+        </Pane>
+    </center>
+</BorderPane>
