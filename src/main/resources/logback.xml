@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Настройки логирования Logback.
+     Логи идут в консоль (уровень DEBUG и выше),
+     а предупреждения (WARN) и ошибки (ERROR) дополнительно пишутся в файл logs/chat.log. -->
+<configuration>
+
+    <!-- ============ КОНСОЛЬ ============ -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- %d - время, %-5level - уровень, %logger - имя логгера, %msg - сообщение -->
+            <pattern>%d{HH:mm:ss} [%-5level] %logger{24} - %msg%n</pattern>
+        </encoder>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>DEBUG</level>
+        </filter>
+    </appender>
+
+    <!-- ============ ФАЙЛ ============ -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/chat.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/chat.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>14</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{24} - %msg%n</pattern>
+        </encoder>
+        <!-- В файл попадают только предупреждения и ошибки -->
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+    </appender>
+
+    <!-- ============ ГЛАВНОЕ ПРАВИЛО ============ -->
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </root>
+
+</configuration>
